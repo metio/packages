@@ -1,0 +1,8 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:description "The Cloudflare Workers CLI, which runs Workers locally in workerd and deploys them; needs node 22.12 or newer on PATH"
+ :source {:npm "wrangler"}
+ :tests [{:args ["sh" "-c" "cat \"$(dirname \"$(readlink -f \"$(command -v wrangler)\")\")/../package.json\""]
+          :expect "\"version\": \"{version}\""}
+         ["sh" "-c" "ls \"$(dirname \"$(readlink -f \"$(command -v wrangler)\")\")\"/../../@cloudflare/workerd-*/bin/workerd"]]}
