@@ -81,24 +81,6 @@ jobs:
         with:
           packages: cosign
           cache: "false"
-      - name: Show the GitHub API limit of the workflow token (temporary diagnostic)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          echo "token length: ${#GITHUB_TOKEN}"
-          curl -sS -H "Authorization: Bearer ${GITHUB_TOKEN}" https://api.github.com/rate_limit | jq '.resources.core'
-          curl -sS -o /dev/null -D - -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" \
-            'https://api.github.com/repos/bridgecrewio/checkov/releases?per_page=100' | grep -iE '^(HTTP|x-ratelimit|x-github-request-id|retry-after)'
-          curl -sS -o /dev/null -D - 'https://api.github.com/repos/bridgecrewio/checkov/releases?per_page=100' | grep -iE '^(HTTP|x-ratelimit)'
-          for url in 'https://api.github.com/repos/bridgecrewio/checkov/releases?per_page=100' \
-                     'https://api.github.com/repos/bridgecrewio/checkov/releases?per_page=1' \
-                     'https://api.github.com/repos/bridgecrewio/checkov' \
-                     'https://api.github.com/repos/sigstore/cosign/releases?per_page=1'; do
-            echo "== ${url}"
-            curl -sS -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" \
-              -w '\nstatus %{http_code}\n' "${url}" | head -c 600 || true
-            echo
-          done
       - name: Install every changed definition and run its tests
         env:
           GITHUB_TOKEN: ${{ github.token }}
