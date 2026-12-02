@@ -1,0 +1,6 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:description "Web interface for beancount ledgers"
+ :tests [["fava" "--version"]]
+ :source {:pypi "fava"}}
