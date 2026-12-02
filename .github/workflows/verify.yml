@@ -92,8 +92,8 @@ jobs:
           printf '{:registries ["%s"] :bin-dir "%s"}\n' "$GITHUB_WORKSPACE" "$RUNNER_TEMP/bin" > "$RUNNER_TEMP/test.edn"
           # breto builds these sources with a toolchain from its own store.
           toolchains=$(for package in $PACKAGES; do
-            sed -n -E 's/.*:source \{:(pypi|go|npm|cargo|ghcup|coursier)[^a-z].*/\1/p' "$package.edn"
-          done | sed 's/^pypi$/uv/; s/^npm$/node/; s/^cargo$/rustup/' | sort -u | tr '\n' ' ')
+            sed -n -E 's/.*:source \{:(pypi|go|npm|cargo|ghcup|coursier|texlive)[^a-z].*/\1/p' "$package.edn"
+          done | sed 's/^pypi$/uv/; s/^npm$/node/; s/^cargo$/rustup/; s/^texlive$/relocatable-perl/' | sort -u | tr '\n' ' ')
           # Each chunk starts from an empty store, so a large change fits on the runner's disk.
           # shellcheck disable=SC2086 # one package name per word
           printf '%s\n' $PACKAGES | split -l 50 - "$RUNNER_TEMP/chunk-"
