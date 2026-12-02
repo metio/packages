@@ -1,11 +1,11 @@
-;; SPDX-FileCopyrightText: 2021 Shunsuke Suzuki
 ;; SPDX-FileCopyrightText: The breto Authors
-;; SPDX-License-Identifier: MIT
+;; SPDX-License-Identifier: 0BSD
 
-{:description "A new markup-based typesetting system that is powerful and easy to learn",
+{:description "A markup-based typesetting system that compiles documents to PDF, PNG, SVG and HTML"
  :source {:github "typst/typst"}
- :tests [{:args ["typst" "--version"] :expect "{version}"}]
- :platforms {"linux-x86_64" {:asset "typst-x86_64-unknown-linux-musl.tar.xz" :bins {"typst" "typst-x86_64-unknown-linux-musl/typst"}}
-             "linux-aarch64" {:asset "typst-aarch64-unknown-linux-musl.tar.xz" :bins {"typst" "typst-aarch64-unknown-linux-musl/typst"}}
-             "darwin-x86_64" {:asset "typst-x86_64-apple-darwin.tar.xz" :bins {"typst" "typst-x86_64-apple-darwin/typst"}}
-             "darwin-aarch64" {:asset "typst-aarch64-apple-darwin.tar.xz" :bins {"typst" "typst-aarch64-apple-darwin/typst"}}}}
+ :tests [{:args ["typst" "--version"] :expect "typst {version}"}]
+ :strip 1
+ :platforms {"linux-x86_64" {:asset "typst-x86_64-unknown-linux-musl.tar.xz"}
+             "linux-aarch64" {:asset "typst-aarch64-unknown-linux-musl.tar.xz"}
+             "darwin-x86_64" {:asset "typst-x86_64-apple-darwin.tar.xz"}
+             "darwin-aarch64" {:asset "typst-aarch64-apple-darwin.tar.xz"}}}
