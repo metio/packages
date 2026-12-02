@@ -1,0 +1,10 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:description "Double-entry accounting from plain text files: bean-check validates a ledger, bean-format aligns it"
+ :tests [["bean-check" "--version"]]
+ :source {:pypi "beancount"}
+ :bins {"bean-check" "venv/bin/bean-check"
+        "bean-doctor" "venv/bin/bean-doctor"
+        "bean-example" "venv/bin/bean-example"
+        "bean-format" "venv/bin/bean-format"}}
