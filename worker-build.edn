@@ -1,0 +1,7 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:description "Packages a workers-rs crate into a Cloudflare Worker, built from its crate with Rust 1.91 or newer and, on Linux, the OpenSSL headers; it fetches wasm-bindgen at the version of the project's Cargo.lock, wasm-opt and esbuild without verifying them unless WASM_BINDGEN_BIN, WASM_OPT_BIN and ESBUILD_BIN name installed ones"
+ :source {:cargo "worker-build"}
+ :tests [{:args ["sh" "-c" "f=\"$(readlink -f \"$(command -v worker-build)\")\" && test -x \"$f\" && echo \"$f\""]
+          :expect "/{version}/worker-build"}]}
