@@ -5,6 +5,8 @@
 {:description "Homebrew, but with Docker images",
  :source {:github "whalebrew/whalebrew"}
  :tag-prefix ""
+ :tests [["whalebrew" "version"]]
+ :checksum "{asset}.sha256"
  :platforms {"linux-x86_64" {:asset "whalebrew-Linux-x86_64"}
              "linux-aarch64" {:asset "whalebrew-Linux-arm64"}
              "darwin-x86_64" {:asset "whalebrew-Darwin-x86_64"}
