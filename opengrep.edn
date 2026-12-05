@@ -5,7 +5,9 @@
 {:description "Static code analysis engine to find security issues in code",
  :source {:github "opengrep/opengrep"}
  :tests [["opengrep" "--version"]]
- :platforms {"linux-x86_64" {:asset "opengrep_manylinux_x86"}
-             "linux-aarch64" {:asset "opengrep_manylinux_aarch64"}
+ :platforms {"linux-x86_64" {:asset "opengrep_linux_x86"
+                             :history [{:before "2.0.0" :asset "opengrep_manylinux_x86"}]}
+             "linux-aarch64" {:asset "opengrep_linux_aarch64"
+                              :history [{:before "2.0.0" :asset "opengrep_manylinux_aarch64"}]}
              "darwin-x86_64" {:asset "opengrep_osx_x86"}
              "darwin-aarch64" {:asset "opengrep_osx_arm64"}}}
