@@ -6,6 +6,9 @@
  :source {:github "uutils/coreutils"}
  :tests [["coreutils" "--version"]]
  :tag-prefix ""
+ ;; 0.13.0 lacks both macOS archives: their build jobs failed in the
+ ;; release run while the other targets published.
+ :skip ["0.13.0"]
  :platforms {"linux-x86_64" {:asset "coreutils-{tag}-x86_64-unknown-linux-musl.tar.gz" :bins {"coreutils" "coreutils-{tag}-x86_64-unknown-linux-musl/coreutils"}}
              "linux-aarch64" {:asset "coreutils-{tag}-aarch64-unknown-linux-musl.tar.gz" :bins {"coreutils" "coreutils-{tag}-aarch64-unknown-linux-musl/coreutils"}}
              "darwin-x86_64" {:asset "coreutils-{tag}-x86_64-apple-darwin.tar.gz" :bins {"coreutils" "coreutils-{tag}-x86_64-apple-darwin/coreutils"}}
