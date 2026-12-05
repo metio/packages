@@ -4,6 +4,8 @@
 
 {:description "Share your terminal over the web",
  :source {:github "tsl0922/ttyd"}
+ :tests [{:args ["ttyd" "--version"] :expect "{version}"}]
  :tag-prefix ""
+ :checksum "SHA256SUMS"
  :platforms {"linux-x86_64" {:asset "ttyd.x86_64"}
              "linux-aarch64" {:asset "ttyd.aarch64"}}}
