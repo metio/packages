@@ -6,6 +6,7 @@
  :source {:github "jessfraz/dockfmt"}
  :tests [["dockfmt" "version"]]
  :checksum "{asset}.sha256"
+ ;; dockfmt-darwin-amd64 of 0.3.3, built with Go 1.10, crashes in the Go
+ ;; runtime at startup on macOS 26, so darwin is left out.
  :platforms {"linux-x86_64" {:asset "dockfmt-linux-amd64"}
-             "linux-aarch64" {:asset "dockfmt-linux-arm64"}
-             "darwin-x86_64" {:asset "dockfmt-darwin-amd64"}}}
+             "linux-aarch64" {:asset "dockfmt-linux-arm64"}}}
