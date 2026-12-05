@@ -2,10 +2,14 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: MIT
 
-{:description "The world’s fastest framework for building websites",
+{:description "The world’s fastest framework for building websites. From 0.170.0 on this is Hugo's standard build with deploy, which has every feature of the former extended build except LibSass",
  :source {:github "gohugoio/hugo"}
  :tests [{:args ["hugo" "version"] :expect "{version}"}]
  :checksum "hugo_{version}_checksums.txt"
  :bins {"hugo" "hugo"}
- :platforms {"linux-x86_64" {:asset "hugo_extended_withdeploy_{version}_linux-amd64.tar.gz"}
-             "linux-aarch64" {:asset "hugo_extended_withdeploy_{version}_linux-arm64.tar.gz"}}}
+ ;; Hugo 0.170.0 dropped the extended build, and with it the
+ ;; extended_withdeploy archives.
+ :platforms {"linux-x86_64" {:asset "hugo_withdeploy_{version}_linux-amd64.tar.gz"
+                             :history [{:before "0.170.0" :asset "hugo_extended_withdeploy_{version}_linux-amd64.tar.gz"}]}
+             "linux-aarch64" {:asset "hugo_withdeploy_{version}_linux-arm64.tar.gz"
+                              :history [{:before "0.170.0" :asset "hugo_extended_withdeploy_{version}_linux-arm64.tar.gz"}]}}}
