@@ -4,6 +4,9 @@
 {:description "Queue and manage long-running shell commands; client of the pueued daemon"
  :source {:github "Nukesor/pueue"}
  :tests [["pueue" "--version"]]
+ ;; v4.0.5 lacks the darwin-x86_64 binaries: their release job was cancelled
+ ;; while the other targets published.
+ :skip ["4.0.5"]
  :platforms {"linux-x86_64" {:asset "pueue-x86_64-unknown-linux-musl"}
              "linux-aarch64" {:asset "pueue-aarch64-unknown-linux-musl"}
              "darwin-x86_64" {:asset "pueue-x86_64-apple-darwin"}
