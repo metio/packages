@@ -4,13 +4,25 @@
 ;; Upstream publishes linux-aarch64 builds from 0.6.0 on, darwin-aarch64 builds
 ;; from 0.3.1 on and no darwin-x86_64 build for 0.5.0, so a pin to an older
 ;; version has no asset on that platform.
-{:description "YubiKey plugin for age",
+;;
+;; The Linux binaries link libpcsclite.so.1, which the test runners lack, so
+;; the Linux tests read the version string and the ELF machine (62 x86-64,
+;; 183 aarch64) from the binary instead of starting it.
+{:description "YubiKey plugin for age; on Linux it needs the PC/SC library libpcsclite.so.1 (pcsc-lite)",
  :source {:github "str4d/age-plugin-yubikey"},
  :strip 1
  :skip ["0.5.1"]
  :history [{:before "0.5.1" :verify false}]
  :tests [{:args ["age-plugin-yubikey" "--version"] :expect "age-plugin-yubikey {version}"}]
- :platforms {"linux-x86_64" {:asset "age-plugin-yubikey-{tag}-x86_64-linux.tar.gz"}
-             "linux-aarch64" {:asset "age-plugin-yubikey-{tag}-arm64-linux.tar.gz"}
+ :platforms {"linux-x86_64" {:asset "age-plugin-yubikey-{tag}-x86_64-linux.tar.gz"
+                             :tests [{:args ["sh" "-c" "grep -a -o 'age-plugin-yubikey {version}' \"$(readlink -f \"$(command -v age-plugin-yubikey)\")\" | head -n 1"]
+                                      :expect "age-plugin-yubikey {version}"}
+                                     {:args ["sh" "-c" "echo machine $(od -An -tu2 -j18 -N2 \"$(readlink -f \"$(command -v age-plugin-yubikey)\")\")"]
+                                      :expect "machine 62"}]}
+             "linux-aarch64" {:asset "age-plugin-yubikey-{tag}-arm64-linux.tar.gz"
+                              :tests [{:args ["sh" "-c" "grep -a -o 'age-plugin-yubikey {version}' \"$(readlink -f \"$(command -v age-plugin-yubikey)\")\" | head -n 1"]
+                                       :expect "age-plugin-yubikey {version}"}
+                                      {:args ["sh" "-c" "echo machine $(od -An -tu2 -j18 -N2 \"$(readlink -f \"$(command -v age-plugin-yubikey)\")\")"]
+                                       :expect "machine 183"}]}
              "darwin-x86_64" {:asset "age-plugin-yubikey-{tag}-x86_64-darwin.tar.gz"}
              "darwin-aarch64" {:asset "age-plugin-yubikey-{tag}-arm64-darwin.tar.gz"}}}
