@@ -9,5 +9,7 @@
  ;; Published without any assets, so an install of them fails with 404.
  :skip ["3.4.6" "3.4.10" "3.4.11" "3.4.12" "3.4.14"]
  :bins {"checkov" "dist/checkov"}
+ ;; checkov_darwin_X86_64.zip holds an arm64 executable from 3.2.79 on
+ ;; (3.2.74 is the last x86_64 one), so it serves darwin-aarch64.
  :platforms {"linux-x86_64" {:asset "checkov_linux_X86_64.zip"}
-             "darwin-x86_64" {:asset "checkov_darwin_X86_64.zip"}}}
+             "darwin-aarch64" {:asset "checkov_darwin_X86_64.zip"}}}
