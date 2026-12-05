@@ -1,0 +1,34 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; Upstream names each asset after the glibc or macOS release it was built
+;; against, so the names change between releases; the :history entries hold
+;; the earlier names back to 4.15.1, the first release whose assets carry
+;; GitHub digests. Older releases publish neither digests nor checksum files,
+;; so breto cannot verify them, and the definition does not describe them.
+;;
+;; The linux-x86_64 binary of 5.4.2 and newer needs glibc 2.43
+;; (remainder@GLIBC_2.43), which the ubuntu-24.04 test runner (glibc 2.39)
+;; lacks, so that platform's tests read the version string and the ELF machine
+;; (62 x86-64) from the binary instead of starting it. The linux-aarch64
+;; binary needs glibc 2.38 and starts on the runner.
+{:description "The Z3 SMT solver from Microsoft Research; the Linux x86_64 build of 5.4.2 and newer needs glibc 2.43 or newer, the Linux aarch64 build glibc 2.38"
+ :source {:github "Z3Prover/z3"}
+ :tag-prefix "z3-"
+ :strip 1
+ :bins {"z3" "bin/z3"}
+ :tests [{:args ["z3" "--version"] :expect "Z3 version {version}"}]
+ :platforms {"linux-x86_64" {:asset "z3-{version}-x64-glibc-2.43.zip"
+                             :history [{:before "5.4.2" :asset "z3-{version}-x64-glibc-2.39.zip"}]
+                             :tests [{:args ["sh" "-c" "echo version $(grep -a -o -F '{version}' \"$(readlink -f \"$(command -v z3)\")\" | head -n 1)"]
+                                      :expect "version {version}"}
+                                     {:args ["sh" "-c" "echo machine $(od -An -tu2 -j18 -N2 \"$(readlink -f \"$(command -v z3)\")\")"]
+                                      :expect "machine 62"}]}
+             "linux-aarch64" {:asset "z3-{version}-arm64-glibc-2.38.zip"
+                              :history [{:before "4.15.5" :asset "z3-{version}-arm64-glibc-2.34.zip"}]}
+             "darwin-x86_64" {:asset "z3-{version}-x64-osx-13.3.zip"
+                              :history [{:before "5.0.0" :asset "z3-{version}-x64-osx-15.7.3.zip"}
+                                        {:before "4.15.5" :asset "z3-{version}-x64-osx-13.7.6.zip"}]}
+             "darwin-aarch64" {:asset "z3-{version}-arm64-osx-13.3.zip"
+                               :history [{:before "5.0.0" :asset "z3-{version}-arm64-osx-15.7.3.zip"}
+                                         {:before "4.15.5" :asset "z3-{version}-arm64-osx-13.7.6.zip"}]}}}
