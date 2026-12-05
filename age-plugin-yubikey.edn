@@ -1,10 +1,16 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: 0BSD
 
+;; Upstream publishes linux-aarch64 builds from 0.6.0 on, darwin-aarch64 builds
+;; from 0.3.1 on and no darwin-x86_64 build for 0.5.0, so a pin to an older
+;; version has no asset on that platform.
 {:description "YubiKey plugin for age",
  :source {:github "str4d/age-plugin-yubikey"},
  :strip 1
  :skip ["0.5.1"]
  :history [{:before "0.5.1" :verify false}]
+ :tests [{:args ["age-plugin-yubikey" "--version"] :expect "age-plugin-yubikey {version}"}]
  :platforms {"linux-x86_64" {:asset "age-plugin-yubikey-{tag}-x86_64-linux.tar.gz"}
+             "linux-aarch64" {:asset "age-plugin-yubikey-{tag}-arm64-linux.tar.gz"}
+             "darwin-x86_64" {:asset "age-plugin-yubikey-{tag}-x86_64-darwin.tar.gz"}
              "darwin-aarch64" {:asset "age-plugin-yubikey-{tag}-arm64-darwin.tar.gz"}}}
