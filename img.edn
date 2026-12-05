@@ -4,4 +4,6 @@
 
 {:description "Standalone, daemon-less, unprivileged Dockerfile and OCI compatible container image builder",
  :source {:github "genuinetools/img"}
+ :tests [{:args ["img" "version"] :expect "{version}"}]
+ :checksum "{asset}.sha256"
  :platforms {"linux-x86_64" {:asset "img-linux-amd64"}}}
