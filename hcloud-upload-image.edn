@@ -1,0 +1,13 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; The repository also tags releases of its Go library as hcloudimages/v*;
+;; those carry no assets, and the default "v" tag prefix passes them over.
+{:description "Uploads a disk image to Hetzner Cloud and saves it as a snapshot, for operating systems Hetzner does not offer, such as Fedora CoreOS"
+ :source {:github "apricote/hcloud-upload-image"}
+ :tests [{:args ["hcloud-upload-image" "--version"] :expect "hcloud-upload-image version {version}"}]
+ :checksum "hcloud-upload-image_{version}_checksums.txt"
+ :platforms {"linux-x86_64" {:asset "hcloud-upload-image_Linux_x86_64.tar.gz"}
+             "linux-aarch64" {:asset "hcloud-upload-image_Linux_arm64.tar.gz"}
+             "darwin-x86_64" {:asset "hcloud-upload-image_Darwin_x86_64.tar.gz"}
+             "darwin-aarch64" {:asset "hcloud-upload-image_Darwin_arm64.tar.gz"}}}
