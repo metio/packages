@@ -1,0 +1,12 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:description "Caddy web server with the Cloudflare DNS provider for ACME DNS-01 challenges, built from source"
+ :tests [{:args ["caddy" "version"] :expect "v{version} "}
+         {:args ["caddy" "list-modules"] :expect "dns.providers.cloudflare"}]
+ :source {:go "github.com/caddyserver/caddy/v2"
+          :main "github.com/caddyserver/caddy/v2/cmd"
+          :imports ["github.com/caddyserver/caddy/v2/modules/standard"
+                    "github.com/caddy-dns/cloudflare"]
+          :modules {"github.com/caddy-dns/cloudflare" "v0.2.4"}}
+ :bins {"caddy" "{asset}"}}
