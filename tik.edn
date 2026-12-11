@@ -1,6 +1,8 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: 0BSD
 
+;; tik publishes linux-aarch64 and darwin-aarch64 builds from 2026.12.11011253
+;; on, so a pin to an older version has no asset on those platforms.
 {:description "Process system whose tickets derive their stage from signed facts"
  :source {:github "metio/tik"}
  :tests [["tik" "--help"]]
@@ -11,4 +13,6 @@
              :identity "https://github.com/metio/tik/.github/workflows/release.yml@refs/heads/main"
              :issuer "https://token.actions.githubusercontent.com"
              :of :checksum}
- :platforms {"linux-x86_64" {:asset "tik-linux-amd64-glibc"}}}
+ :platforms {"linux-x86_64" {:asset "tik-linux-amd64-glibc"}
+             "linux-aarch64" {:asset "tik-linux-aarch64-glibc"}
+             "darwin-aarch64" {:asset "tik-darwin-aarch64"}}}
