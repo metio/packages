@@ -1,0 +1,28 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; The version is the build number of the stable `cmdline-tools;latest`
+;; package in Google's repository index, the number in the archive names.
+;; The index lists each archive twice, under the numbered package and under
+;; `latest`, so the checksum pattern stays inside a numbered package: it
+;; matches once, and keeps matching an older build after `latest` moves on.
+;; sdkmanager runs the native `android` from the directory of its own link,
+;; so both are linked; the linux build of `android` is x86-64 only.
+{:description "Google's Android SDK command-line tools: sdkmanager and avdmanager, which install and manage SDK packages and emulators, the Android CLI they run on, and apkanalyzer; the Java tools run on the java found through JAVA_HOME or PATH"
+ :source {:text "https://dl.google.com/android/repository/repository2-3.xml"
+          :match "(?s)<remotePackage path=\"cmdline-tools;latest\">.*?commandlinetools-linux-(\\d+)_latest\\.zip"}
+ :tag-prefix ""
+ :tests [{:args ["sh" "-c" "unzip -p \"$(dirname \"$(readlink -f \"$(command -v avdmanager)\")\")/../lib/avdmanager-classpath.jar\" resources/stamp.txt"]
+          :expect "{version}"}]
+ :url "https://dl.google.com/android/repository/{asset}"
+ :checksum {:text "https://dl.google.com/android/repository/repository2-3.xml"
+            :match "<remotePackage path=\"cmdline-tools;\\d+\\.\\d+\">(?:(?!</remotePackage>)[\\s\\S])*?<checksum type=\"sha1\">([0-9a-f]{40})</checksum>\\s*<url>{asset}</url>"}
+ :strip 1
+ :layout :tree
+ :bins {"sdkmanager" "bin/sdkmanager"
+        "avdmanager" "bin/avdmanager"
+        "android" "bin/android"
+        "apkanalyzer" "bin/apkanalyzer"}
+ :platforms {"linux-x86_64" {:asset "commandlinetools-linux-{version}_latest.zip"}
+             "darwin-x86_64" {:asset "commandlinetools-mac_x86_64-{version}_latest.zip"}
+             "darwin-aarch64" {:asset "commandlinetools-mac_arm64-{version}_latest.zip"}}}
