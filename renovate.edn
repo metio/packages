@@ -1,7 +1,38 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: 0BSD
 
+;; renovate validates regular expressions with re2, whose native addon npm
+;; would download in an install script that breto never runs; without the
+;; addon renovate falls back to JavaScript's RegExp. :addons places the
+;; prebuilt addon of every darwin and linux target re2 publishes, pinned by
+;; the SHA-256 of its .br asset. renovate pins re2 exactly, so a release of
+;; renovate that moves re2 fails to install until the pins move with it.
 {:description "Renovate, the dependency update bot, with renovate-config-validator, which checks a repository's Renovate configuration"
- :source {:npm "renovate"}
- :tests [["renovate" "--version"]]
+ :source {:npm "renovate"
+          :addons {"re2" {:version "1.27.2"
+                          :url "https://github.com/uhop/node-re2/releases/download/{version}/{target}.br"
+                          :file "build/Release/re2.node"
+                          :sha256 {"darwin-arm64-127" "bedcddfa27371bbeb2cbd276f10faac75f1259ca6ccddef2c7ac5e1d03b6abad"
+                                   "darwin-arm64-137" "91fe05e538e406b07e9a82c81d202c4c49106abb02c328a32eeca41ee72631dd"
+                                   "darwin-arm64-147" "43a284655c45144fc71df1e7c14d99b28e2f9f9e7515c91c0558cbcf3ebd32b5"
+                                   "darwin-x64-127" "5f1afd88f106ee2a3fda6243ddc074e469f66af981bb6226afeda708b0c13a59"
+                                   "darwin-x64-137" "392cd4feee72e30980f65773b52d96e2636bd187443fea4617cfac927cea67ad"
+                                   "darwin-x64-147" "b4285a8e699bc7b12e1005de108d3a4d75eff3e0d4ff897c2ed52d4534406158"
+                                   "linux-arm64-127" "459fdb410aab248fcc5c91f3658a4a1e51a43968a1848a5e5aaa42b2c2e32798"
+                                   "linux-arm64-137" "6cbc4452e7eaa10e515989a3968719b886de9c5fc0202beb1b3926061dc7ba02"
+                                   "linux-arm64-147" "2977bd8200414b59628a5fbbb47c43c1b9bae9314fd0245d5343a59530b13a9e"
+                                   "linux-musl-arm64-127" "6666b6131526f8edc8f741cf41ba97cc7d141c16282d1429ac9b2d6901bf0a75"
+                                   "linux-musl-arm64-137" "f9af0981eaefd7cd71d371b1a3c8a2475dec72238172708a701a4583ab476952"
+                                   "linux-musl-arm64-147" "9fecfeb72f69030b1de6775360ce28759d704ed5c3ab29229aa6d3e9bfd6f361"
+                                   "linux-musl-x64-127" "4110826dcd9867de31d7ae2554f2e7aef7a257b418ecb6cda69858de4f98aa09"
+                                   "linux-musl-x64-137" "5d3df65abf6c93a2bc1de3f20d991ea9e03932c3cd84ea82eb53ac47f4007304"
+                                   "linux-musl-x64-147" "d72f67dc7a00933c18ba60a248f65ae6de24836956dccbd20cc677fdf704b78d"
+                                   "linux-x64-127" "004f8d508dc6faed3f74e08aa811ca50d34ae9a1ee1d8700ec095c9b7ba20eb7"
+                                   "linux-x64-137" "49149e03796494ab91942b8aa3ce2e6898dc8c007cb13a734ef0cb49888af089"
+                                   "linux-x64-147" "c7b26cfbf0c00a061d37e3a2ae8b8940a5b938a994ffd57fc3ea3f080883bc79"}}}}
+ ;; The second test reads which engine renovate's regEx settled on, so it
+ ;; fails while renovate runs on the RegExp fallback.
+ :tests [["renovate" "--version"]
+         {:args ["sh" "-c" "node --input-type=module -e 'import(process.argv[1]).then((m) => console.log(\"regex engine \" + m.regexEngineStatus.type))' \"$(dirname \"$(readlink -f \"$(command -v renovate)\")\")/util/regex.js\""]
+          :expect "regex engine available"}]
  :bins {"renovate" "node_modules/.bin/renovate" "renovate-config-validator" "node_modules/.bin/renovate-config-validator"}}
