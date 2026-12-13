@@ -1,12 +1,15 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: 0BSD
 
+;; Upstream publishes linux-aarch64 builds from 0.3.18 on and darwin-aarch64
+;; builds from 0.4.1 on, so a pin to an older version has no asset on that
+;; platform rather than falling back to the x86_64 binary.
 {:description "Quick and Easy server testing/validation",
  :source {:github "goss-org/goss"},
  :tests [["goss" "--version"]]
  :checksum "goss_{version}_SHA256SUMS",
  :platforms {"linux-x86_64" {:asset "goss_{version}_linux_x86_64.tar.gz"
                              :history [{:before "0.4.10" :asset "goss-linux-amd64" :checksum "goss-linux-amd64.sha256"}]}
-             "linux-aarch64" {:asset "goss_{version}_linux_arm64.tar.gz" :history [{:before "0.4.10" :asset "goss-linux-amd64" :checksum "goss-linux-amd64.sha256"}]}
+             "linux-aarch64" {:asset "goss_{version}_linux_arm64.tar.gz" :history [{:before "0.4.10" :asset "goss-linux-arm64" :checksum "goss-linux-arm64.sha256"}]}
              "darwin-x86_64" {:asset "goss_{version}_darwin_x86_64.tar.gz" :history [{:before "0.4.10" :asset "goss-darwin-amd64" :checksum "goss-darwin-amd64.sha256"}]}
-             "darwin-aarch64" {:asset "goss_{version}_darwin_arm64.tar.gz" :history [{:before "0.4.10" :asset "goss-darwin-amd64" :checksum "goss-darwin-amd64.sha256"}]}}}
+             "darwin-aarch64" {:asset "goss_{version}_darwin_arm64.tar.gz" :history [{:before "0.4.10" :asset "goss-darwin-arm64" :checksum "goss-darwin-arm64.sha256"}]}}}
