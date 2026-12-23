@@ -1,0 +1,15 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; Each archive holds the single self-contained `claude` executable. The test
+;; looks for the installed file instead of running it, since the CLI reaches
+;; out to Anthropic's services on start.
+{:description "Anthropic's Claude Code, an agentic coding tool for the terminal"
+ :source {:github "anthropics/claude-code"}
+ :tests [{:args ["sh" "-c" "test -x \"$(command -v claude)\" && echo installed"] :expect "installed"}]
+ :checksum "SHASUMS256.txt"
+ :bins {"claude" "claude"}
+ :platforms {"linux-x86_64" {:asset "claude-linux-x64.tar.gz"}
+             "linux-aarch64" {:asset "claude-linux-arm64.tar.gz"}
+             "darwin-x86_64" {:asset "claude-darwin-x64.tar.gz"}
+             "darwin-aarch64" {:asset "claude-darwin-arm64.tar.gz"}}}
