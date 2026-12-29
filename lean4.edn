@@ -1,7 +1,7 @@
 ;; SPDX-FileCopyrightText: The breto Authors
 ;; SPDX-License-Identifier: 0BSD
 
-{:description "The Lean 4 theorem prover and programming language at one fixed version, with Lake, leanchecker and the bundled clang; unpacking its tar.zst archives needs zstd"
+{:description "The Lean 4 theorem prover and programming language at one fixed version, with Lake, leanchecker and the bundled clang; on Linux, unpacking its tar.zst archive needs zstd"
  :source {:github "leanprover/lean4"}
  :tests [{:args ["sh" "-c" "cat \"$(dirname \"$(readlink -f \"$(command -v lean)\")\")/../include/lean/version.h\""]
           :expect "#define LEAN_VERSION_STRING \"{version}\""}]
@@ -10,7 +10,9 @@
  :bins {"lean" "bin/lean"
         "lake" "bin/lake"
         "leanchecker" "bin/leanchecker"}
+ ;; macOS ships no zstd, and breto unpacks a zip without one. The macOS zips
+ ;; hold no symbolic links; the Linux archives have some, which only tar keeps.
  :platforms {"linux-x86_64" {:asset "lean-{version}-linux.tar.zst"}
              "linux-aarch64" {:asset "lean-{version}-linux_aarch64.tar.zst"}
-             "darwin-x86_64" {:asset "lean-{version}-darwin.tar.zst"}
-             "darwin-aarch64" {:asset "lean-{version}-darwin_aarch64.tar.zst"}}}
+             "darwin-x86_64" {:asset "lean-{version}-darwin.zip"}
+             "darwin-aarch64" {:asset "lean-{version}-darwin_aarch64.zip"}}}
