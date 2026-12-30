@@ -27,7 +27,7 @@ A definition can list `:tests`, commands that must exit 0 once the package is in
 :tests [{:args ["kind" "version"] :expect "v{version}"}]
 ```
 
-The Verify workflow runs `breto test` for every definition a pull request adds or changes, on a Linux x86_64, Linux aarch64, macOS x86_64 and macOS aarch64 runner. It installs each package from the definitions in the pull request and runs its tests; a package without a release for a runner's platform is skipped there, and one without tests passes once it installs. Running the workflow by hand tests the packages it is given. The [breto README](https://github.com/metio/breto#tests) describes the keys of a test.
+On a pull request the Verify workflow validates every definition. In the merge queue it also runs `breto test` for every definition the change adds or modifies, on a Linux x86_64, Linux aarch64, macOS x86_64 and macOS aarch64 runner. It installs each package from the definitions in the change and runs its tests; a package without a release for a runner's platform is skipped there, and one without tests passes once it installs. Running the workflow by hand tests the packages it is given. The [breto README](https://github.com/metio/breto#tests) describes the keys of a test.
 
 ## Definition checks
 
