@@ -1,0 +1,23 @@
+;; SPDX-FileCopyrightText: The breto Authors
+;; SPDX-License-Identifier: 0BSD
+
+;; Upstream tags a release of this line graal-25.<innovation>.<update>, such
+;; as graal-25.6.5.1, and names its archives after the innovation release and
+;; the JDK update it is built on: graalvm-community-jdk-25i6-25.0.5.1. The tag
+;; prefix keeps the package on the releases for JDK 25, so a version here is
+;; <innovation>.<update>, and {innovation} and {update} are its two parts.
+{:description "GraalVM Community for JDK 25, a JDK with the native-image compiler, in the newest innovation release for JDK 25; a version is the innovation release followed by the JDK update, so 6.5.1 is innovation 6 on JDK 25.0.5.1"
+ :tests [{:args ["java" "--version"] :expect "25.0.{update}"}
+         ["native-image" "--version"]]
+ :source {:github "graalvm/graalvm-ce-builds"}
+ :tag-prefix "graal-25."
+ :vars {:innovation {:match "^(\\d+)"} :update {:match "^\\d+\\.(.+)$"}}
+ :checksum "{asset}.sha256"
+ :strip 1
+ :layout :tree
+ :bin-dir "bin"
+ :env {"JAVA_HOME" "{install-dir}" "GRAALVM_HOME" "{install-dir}"}
+ :platforms {"linux-x86_64" {:asset "graalvm-community-jdk-25i{innovation}-25.0.{update}_linux-x64_bin.tar.gz"}
+             "linux-aarch64" {:asset "graalvm-community-jdk-25i{innovation}-25.0.{update}_linux-aarch64_bin.tar.gz"}
+             "darwin-aarch64" {:asset "graalvm-community-jdk-25i{innovation}-25.0.{update}_macos-aarch64_bin.tar.gz"
+                               :bin-dir "Contents/Home/bin" :env {"JAVA_HOME" "{install-dir}/Contents/Home" "GRAALVM_HOME" "{install-dir}/Contents/Home"}}}}
